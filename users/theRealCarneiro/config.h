@@ -16,6 +16,13 @@
 
 #pragma once
 
+/* Limit the System Control HID collection to Power/Sleep/Wake..Restart.
+ * QMK's default range starts at Generic Desktop 0x01, which includes the
+ * Joystick/Game Pad and D-pad usages; Linux then flags the interface as a
+ * joystick and Steam/InputPlumber treat the keyboard as a game controller. */
+#define SYSTEM_CONTROL_USAGE_MINIMUM 0x0081
+#define SYSTEM_CONTROL_USAGE_MAXIMUM 0x008F
+
 #ifdef RGB_MATRIX_ENABLE
 #    include "rgb/rgb_matrix_config.h"
 #endif

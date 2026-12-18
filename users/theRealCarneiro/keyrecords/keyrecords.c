@@ -34,35 +34,37 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (!(process_record_keymap(keycode, record)
 #ifdef CUSTOM_RGB_MATRIX
           && process_record_rgb_matrix(keycode, record)
-#endif
+#endif // CUSTOM_RGB_MATRIX
               )) {
         return false;
     }
 
     switch (keycode) {
-        case SELWORD: /* Select word */
+
+        case SELECT_WORD: /* SELWORD */
             if (record->event.pressed) {
                 SEND_STRING(SS_LCTL(SS_TAP(X_RGHT) SS_LSFT(SS_TAP(X_LEFT))));
             }
             break;
 
-        case SELLINE: /* Select line */
+        case SELECT_LINE: /* SELLINE */
             if (record->event.pressed) {
                 SEND_STRING(SS_TAP(X_HOME) SS_LSFT(SS_TAP(X_END)));
             }
             break;
 
-        case WORDFOR: /* Next word */
+        case WORD_FORWARD: /* WORDFOR */
             if (record->event.pressed) {
                 SEND_STRING(SS_LCTL(SS_TAP(X_RGHT)));
             }
             break;
 
-        case WORDBAC: /* Previous word */
+        case WORD_BACKWARDS: /* WORDBAC */
             if (record->event.pressed) {
                 SEND_STRING(SS_LCTL(SS_TAP(X_LEFT)));
             }
             break;
+
     }
     return true;
 }

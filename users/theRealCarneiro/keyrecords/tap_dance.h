@@ -16,5 +16,9 @@
 
 #pragma once
 #include QMK_KEYBOARD_H
+#include "custom_keycodes.h"
 
+void dance_power(tap_dance_state_t *state, void *user_data);
 void dance_clear_reset(tap_dance_state_t *state, void *user_data);
+
+extern tap_dance_action_t tap_dance_actions[TAP_DANCE_MAX];

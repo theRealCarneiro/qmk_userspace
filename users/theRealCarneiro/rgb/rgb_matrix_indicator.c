@@ -13,9 +13,9 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-
+#include QMK_KEYBOARD_H
 #include "theRealCarneiro.h"
-#include "action_layer.h"
+//#include "action_layer.h"
 #include "rgb_matrix_indicator.h"
 #include "rgb_matrix.h"
 
@@ -88,7 +88,12 @@ RGB get_caps_highlight_rgb(void) {
 #ifndef CUSTOM_RGB_MATRIX_INDICATOR_LAYER_DISABLE
 /* Highlight highest active layer */
 void rgb_matrix_layer_highlight(uint8_t led_min, uint8_t led_max) {
-    if (get_highest_layer(layer_state) <= 1 || !user_config.layer_indicator_mode) {
+
+#    ifndef LAYER_INDICATOR_MIN_LAYER
+#        define LAYER_INDICATOR_MIN_LAYER 1
+#    endif
+
+    if (get_highest_layer(layer_state) <= LAYER_INDICATOR_MIN_LAYER || !user_config.layer_indicator_mode) {
         return;
     }
 

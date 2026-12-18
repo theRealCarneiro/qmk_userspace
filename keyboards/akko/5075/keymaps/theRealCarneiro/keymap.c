@@ -15,105 +15,87 @@
  */
 
 #include "keycodes.h"
+#include "keyrecords/custom_keycodes.h"
 #include "theRealCarneiro.h"
 #include QMK_KEYBOARD_H
 
-#define VI_ADJ MO(_VI_ADJ)
-#define VI_ESC LT(_VI, KC_ESC)
-#define RGB_ESC LT(_RGB, KC_ESC)
-#define SBL_GRV LT(_SYMBOL, KC_GRV)
-#define SBL_QTO LT(_SYMBOL, KC_QUOT)
+#define LAYOUT_wrapper(...) LAYOUT(__VA_ARGS__)
 
 // clang-format off
-enum layers {
-    _BASE,
-    _STOCK,
-    _VI,
-    _VI_ADJ,
-    _SYMBOL,
-    _FN,
-    _RGB
-};
-
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [_BASE] = LAYOUT(
-        RGB_ESC, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_DEL,           KC_MUTE,
-        SBL_GRV, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC,          KC_HOME,
-        KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSLS,          KC_PGUP,
-        VI_ESC,  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, SBL_QTO, KC_NUHS, KC_ENT,           KC_PGDN,
-        KC_LSFT, KC_NUBS, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,          KC_RSFT, KC_UP,   KC_END,
-        KC_LCTL, KC_LGUI, KC_LALT,                   KC_SPC,                             KC_RALT, MO(_FN), KC_RCTL,          KC_LEFT, KC_DOWN, KC_RGHT),
-
-    [_STOCK] = LAYOUT(
-        RGB_ESC, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_DEL,           KC_MUTE,
+        KC_ESC,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_DEL,           KC_MUTE,
         KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC,          KC_HOME,
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSLS,          KC_PGUP,
-        KC_CAPS, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT, KC_NUHS, KC_ENT,           KC_PGDN,
-        KC_LSFT, KC_NUBS, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,          KC_RSFT, KC_UP,   KC_END,
-        KC_LCTL, KC_LGUI, KC_LALT,                   KC_SPC,                             KC_RALT, MO(_FN), KC_RCTL,          KC_LEFT, KC_DOWN, KC_RGHT),
+        RSE_ESC, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,           KC_PGDN,
+        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,                   KC_RSFT, KC_UP,   KC_END,
+        KC_LCTL, KC_LALT, KC_LGUI,                     KC_SPC,                  LOWER,   KC_RALT, KC_RCTL,                   KC_LEFT, KC_DOWN, KC_RGHT
+    ),
 
-    [_VI] = LAYOUT(
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, WORDFOR, _______, _______, _______, KC_PGUP, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, KC_PGDN, _______, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RIGHT,QK_LEAD, _______, _______, _______,          _______,
-        VI_ADJ,  _______, _______, KC_DEL,  _______, SELWORD, WORDBAC, _______, _______, _______, _______, _______,          VI_ADJ,  _______, _______,
-        _______, _______, _______,                   _______,                            _______, _______, _______,          _______, _______, _______),
+    [_STOCK] = LAYOUT(
+        ADJ_ESC, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_DEL,           KC_MUTE,
+        KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC,          KC_HOME,
+        KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSLS,          KC_PGUP,
+        KC_CAPS, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,           KC_PGDN,
+        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,                   KC_RSFT, KC_UP,   KC_END,
+        KC_LCTL, KC_LALT, KC_LGUI,                   KC_SPC,                    LOWER,   KC_RALT, KC_RCTL,                   KC_LEFT, KC_DOWN, KC_RGHT
+    ),
 
-    [_VI_ADJ] = LAYOUT(
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, KC_BSPC, _______, SELLINE, _______, _______, _______, _______, _______, _______,          _______, _______, _______,
-        _______, _______, _______,                   _______,                            _______, _______, _______,          _______, _______, _______),
 
-    [_SYMBOL] = LAYOUT(
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, KC_7,    KC_8,    KC_9,    _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, KC_4,    KC_5,    KC_6,    _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, KC_1,    KC_2,    KC_3,    _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______, _______, _______,
-        _______, _______, _______,                   _______,                            _______, _______, _______,          _______, _______, _______),
+    [_LOWER] = LAYOUT_wrapper(
+        _______, __________DESKTOP_KEYS__________, ___________MEDIA_KEYS___________, ____________BLANK_F_____________, _______,           KC_F15,
+        _______,       _________________LOWER_L0__________________, _________________LOWER_R0__________________,       _______,          _______,
+        _______,       _________________LOWER_L1__________________, _________________LOWER_R1__________________,       _______,          _______,
+        KC_CAPS,       _________________LOWER_L2__________________, _________________LOWER_R2__________________,                         _______,
+        _______,       _________________LOWER_L3__________________, _________________LOWER_R3__________________,       _______, _______, _______,
+        _______, _______, _______,                              RAISE,                _______, _______, _______,       _______, _______, _______
+    ),
 
-    [_FN] = LAYOUT(
-        QT_DNCE, _______, _______, _______, _______, KC_MPLY, KC_MSTP, KC_MNXT, KC_MPRV, _______, _______, _______, KC_F14,  KC_SLEP,          KC_F15,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, KC_PSCR, _______, _______, _______,          _______,
-        KC_CAPS, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
-        _______, _______, _______, _______, KC_CALC, _______, _______, _______, KC_MAIL, _______, _______, _______,          _______, _______, _______,
-        _______, GU_TOGG, _______,                   _______,                            _______, _______, _______,          _______, _______, _______),
+    [_RAISE] = LAYOUT_wrapper(
+        _______, ____________BLANK_F_____________, ____________BLANK_F_____________, ____________BLANK_F_____________, _______,          _______,
+        _______,     _________________RAISE_L0__________________, _________________RAISE_R0__________________,         _______,          _______,
+        _______,     _________________RAISE_L1__________________, _________________RAISE_R1__________________,                           _______,
+        _______,     _________________RAISE_L2__________________, _________________RAISE_R2__________________,         _______,         _______,
+        _______,     _________________RAISE_L3__________________, _________________RAISE_R3__________________,         _______, _______, _______,
+        _______, _______, _______,                             LOWER,               _______, _______, _______,         _______, _______, _______
+    ),
 
-    [_RGB] = LAYOUT(
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,           RGB_TOG,
-        _______, RGB_M_P, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,           _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, RGB_ITG, _______, _______, _______, _______, RGB_SAI,           RGB_SPI,
-        RGB_CIN, _______, RGB_ISA, _______, _______, _______, _______, _______, _______, RGB_LIN, _______, _______, _______, RGB_SAD,           RGB_SPD,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, RGB_HUD, RGB_HUI, _______,          _______,  RGB_VAI, _______,
-        _______, _______, _______,                   RGB_IDT,                            _______, _______, _______,          RGB_RMOD, RGB_VAD, RGB_MOD),
-
+    [_ADJUST] = LAYOUT_wrapper(
+        _______, ____________BLANK_F_____________, ____________BLANK_F_____________, ____________BLANK_F_____________, _______,           RM_TOGG,
+        _______,     _________________ADJUST_L0_________________, _________________ADJUST_R0_________________,         _______,           _______,
+        _______,     _________________ADJUST_L1_________________, _________________ADJUST_R1_________________,                            RM_SPDU,
+        _______,     _________________ADJUST_L2_________________, _________________ADJUST_R2_________________,         RM_SATD,           RM_SPDD,
+        _______,     _________________ADJUST_L3_________________, _________________ADJUST_R3_________________,         _______,  RM_VALU, _______,
+        _______, _______, _______,                            _______,              _______, _______, _______,         RM_PREV, RM_VALD, RM_NEXT
+    ),
 };
+
+// /*
+#ifdef TAP_DANCE_ENABLE
+// Provide tap_dance_actions definition in the keymap TU so keymap introspection can determine size
+tap_dance_action_t tap_dance_actions[] = {
+    [TD_QUANTUM] = ACTION_TAP_DANCE_FN(dance_clear_reset),
+    [TD_POWER]   = ACTION_TAP_DANCE_FN(dance_power),
+};
+#endif
+// */
 
 #ifdef ENCODER_MAP_ENABLE
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_BASE]     =   { ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
     [_STOCK]    =   { ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
-    [_VI]       =   { ENCODER_CCW_CW(KC_BRIU, KC_BRID) },
-    [_VI_ADJ]   =   { ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
-    [_SYMBOL]   =   { ENCODER_CCW_CW(KC_VOLU, KC_VOLD) },
-    [_FN]       =   { ENCODER_CCW_CW(KC_BRIU, KC_BRID) },
-    [_RGB]      =   { ENCODER_CCW_CW(RGB_VAI, RGB_VAD) }
+    [_LOWER]    =   { ENCODER_CCW_CW(KC_BRIU, KC_BRID) },
+    [_RAISE]    =   { ENCODER_CCW_CW(KC_BRIU, KC_BRID) },
+    [_ADJUST]   =   { ENCODER_CCW_CW(RM_VALU, RM_VALD) },
 };
 #endif // ENCODER_MAP_ENABLE
 
-// clang-format on
-
 #ifdef COMBO_ENABLE
-const uint16_t PROGMEM bootloader_combo[]   = {KC_F1, KC_F9, KC_F12, COMBO_END};
-const uint16_t PROGMEM reset_eeprom_combo[] = {KC_F2, KC_F9, KC_F12, COMBO_END};
+const uint16_t PROGMEM bootloader_combo[]     = {KC_F1, KC_F9, KC_F12, COMBO_END};
+const uint16_t PROGMEM reset_eeprom_combo[]   = {KC_F2, KC_F9, KC_F12, COMBO_END};
 const uint16_t PROGMEM reset_keyboard_combo[] = {KC_F3, KC_F9, KC_F12, COMBO_END};
-const uint16_t PROGMEM make_flash_combo[] = {KC_F4, KC_F9, KC_F12, COMBO_END};
+const uint16_t PROGMEM make_flash_combo[]     = {KC_F4, KC_F9, KC_F12, COMBO_END};
 
 combo_t key_combos[] = {
     COMBO(bootloader_combo, QK_BOOTLOADER),
@@ -122,6 +104,8 @@ combo_t key_combos[] = {
     COMBO(make_flash_combo, QK_MAKE)
 };
 #endif // COMBO_ENABLE
+
+// clang-format on
 
 #ifdef DIP_SWITCH_ENABLE
 bool dip_switch_update_user(uint8_t index, bool active) {
@@ -136,8 +120,18 @@ bool dip_switch_update_user(uint8_t index, bool active) {
 #endif // DIP_SWITCH_ENABLE
 
 bool shutdown_keymap(bool jump_to_bootloader) {
-    if(jump_to_bootloader) {
-        writePin(LED_MAC_OS_PIN, 1);
+    if (jump_to_bootloader) {
+        gpio_write_pin(LED_MAC_OS_PIN, 1);
     }
     return true;
 }
+
+
+    // [_RAISE] = LAYOUT_wrapper(
+        // _______, ____________BLANK_F_____________,    ____________BLANK_F_____________,    ____________BLANK_F_____________, _______,          _______,
+        // _______, _________________RAISE_L0__________________, _________________RAISE_R0__________________, _______, _______, _______,          _______,
+        // _______, _________________RAISE_L1__________________, _________________RAISE_R1__________________, _______, _______, _______,          _______,
+        // _______, _________________RAISE_L2__________________, _________________RAISE_R2__________________,                   _______,          _______,
+        // _______, _________________RAISE_L3__________________, _________________RAISE_R3__________________,                   _______, _______, _______,
+        // _______, _______, _______,                   QK_LEAD,                            _______, _______, _______,          _______, _______, _______
+    // ),

@@ -15,7 +15,11 @@
  */
 
 #pragma once
-#include "quantum.h"
+//#include "quantum.h"
+#include QMK_KEYBOARD_H
 
 bool process_record_rgb_matrix(uint16_t keycode, keyrecord_t *record);
 void handle_idle_anim(void);
+
+// True while running from the battery. Weak default: always on cable.
+bool rgb_on_battery(void);

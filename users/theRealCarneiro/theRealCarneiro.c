@@ -14,10 +14,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+ #include QMK_KEYBOARD_H
 #include "theRealCarneiro.h"
 #include <stdint.h>
 #include "color.h"
-#include "eeconfig.h"
+// #include "eeconfig.h"
 #include "keyboard.h"
 #include "rgb_matrix.h"
 
@@ -28,15 +29,15 @@ uint32_t      idle_time;
 
 /*}*/
 
-void eeconfig_init_user(void) { // EEPROM is getting reset!
-    user_config.raw                         = 0;
-    user_config.rgb_matrix_custom_indicator = true;
-    user_config.layer_indicator_mode        = 1;
-    user_config.caps_indicator_mode         = 1;
-    user_config.rgb_matrix_idle             = true;
-    user_config.rgb_matrix_idle_animation   = RGB_MATRIX_DEFAULT_IDLE_ANIMATION;
-    eeconfig_update_user(user_config.raw);
-}
+// void eeconfig_init_user(void) { // EEPROM is getting reset!
+//     user_config.raw                         = 0;
+//     user_config.rgb_matrix_custom_indicator = true;
+//     user_config.layer_indicator_mode        = 1;
+//     user_config.caps_indicator_mode         = 1;
+//     user_config.rgb_matrix_idle             = false;
+//     user_config.rgb_matrix_idle_animation   = RGB_MATRIX_DEFAULT_IDLE_ANIMATION;
+//     eeconfig_update_user(user_config.raw);
+// }
 
 __attribute__((weak)) void keyboard_post_init_keymap(void) {}
 __attribute__((weak)) void keyboard_post_init_rgb_matrix(void) {}
@@ -44,7 +45,7 @@ __attribute__((weak)) void keyboard_post_init_rgb_matrix(void) {}
 void keyboard_post_init_user(void) {
     keyboard_post_init_keymap();
 
-    user_config.raw = eeconfig_read_user();
+    // user_config.raw = eeconfig_read_user();
 
 #ifdef CUSTOM_RGB_MATRIX
     keyboard_post_init_rgb_matrix();
@@ -77,4 +78,9 @@ bool shutdown_user(bool jump_to_bootloader) {
         return false;
     }
     return true;
+}
+
+layer_state_t layer_state_set_user(layer_state_t state) {
+    state = update_tri_layer_state(state, _RAISE, _LOWER, _ADJUST);
+    return state;
 }

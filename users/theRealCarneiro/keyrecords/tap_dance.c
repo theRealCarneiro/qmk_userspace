@@ -15,11 +15,27 @@
  */
 
 #include "tap_dance.h"
+#include "action.h"
 #include "custom_keycodes.h"
 
 tap_dance_action_t tap_dance_actions[] = {
-    [CT_QTM] = ACTION_TAP_DANCE_FN(dance_clear_reset),
+    [TD_QUANTUM] = ACTION_TAP_DANCE_FN(dance_clear_reset),
+    [TD_POWER] = ACTION_TAP_DANCE_FN(dance_power),
 };
+
+void dance_power(tap_dance_state_t *state, void *user_data) {
+    switch (state->count) {
+
+        case 2: // Suspend
+            register_code(KC_SLEP);
+            break;
+
+        case 3: // Power off
+            register_code(KC_PWR);
+            break;
+
+    }
+}
 
 void dance_clear_reset(tap_dance_state_t *state, void *user_data) {
     switch (state->count) {

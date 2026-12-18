@@ -16,35 +16,83 @@
 
 #pragma once
 
-#include "quantum.h"
+//#include "quantum.h"
+#include QMK_KEYBOARD_H
 #include "action.h"
 #include "version.h"
 
+//#ifdef TAP_DANCE_ENABLE
+//#include "tap_dance.h"
+//#endif
+
 enum userspace_custom_keycodes {
 
-    // macros
-    SELWORD = SAFE_RANGE,
-    SELLINE,
-    WORDFOR,
-    WORDBAC,
+    // Macros
+    SELECT_WORD = SAFE_RANGE,
+    SELECT_LINE,
+    WORD_FORWARD,
+    WORD_BACKWARDS,
 
     // RGB
-    RGB_IDT, // RGB toggle idle config status
-    RGB_ISA, // RGB idle set animation
-    RGB_ITG, // RGB toggle indicator config status
-             //
-    RGB_LIN, // RGB layer indicator mode next
-    RGB_LIP, // RGB layer indicator mode previous
+    RGB_IDLE_TOGGLE,
+    RGB_IDLE_SET_ANIMATION,
+    RGB_INDICATOR_TOGGLE,
+    RGB_LAYER_INDICATOR_NEXT,
+    RGB_LAYER_INDICATOR_PREV,
+    RGB_CAPS_INDICATOR_NEXT,
+    RGB_CAPS_INDICATOR_PREV,
 
-    RGB_CIN, // RGB caps indicator mode next
-    RGB_CIP, // RGB caps indicator mode previous
+
+    //  Aliases
+    SELWORD = SELECT_WORD,
+    SELLINE = SELECT_LINE,
+    WORDFOR = WORD_FORWARD,
+    WORDBAC = WORD_BACKWARDS,
+
+    RGB_IDT = RGB_IDLE_TOGGLE,
+    RGB_ISA = RGB_IDLE_SET_ANIMATION,
+    RGB_ITG = RGB_INDICATOR_TOGGLE,
+    RGB_LIN = RGB_LAYER_INDICATOR_NEXT,
+    RGB_LIP = RGB_LAYER_INDICATOR_PREV,
+    RGB_CIN = RGB_CAPS_INDICATOR_NEXT,
+    RGB_CIP = RGB_CAPS_INDICATOR_PREV,
+
 };
 
 #ifdef TAP_DANCE_ENABLE
-#    define QT_DNCE TD(CT_QTM)
 
 enum tap_dance_index {
-    CT_QTM, // Quantum tap dance
+    TD_QUANTUM,
+    TD_POWER,
+    TAP_DANCE_MAX
 };
 
+#    define TD_QT   TD(TD_QUANTUM)
+#    define TD_PWR  TD(TD_POWER)
+
 #endif // TAP_DANCE_ENABLE
+
+// clang-format off
+
+// Layer
+#define LOWER       MO(_LOWER)
+#define RAISE       MO(_RAISE)
+#define ADJUST      MO(_ADJUST)
+#define GAME        MO(_GAME)
+#define TG_GAME     TG(_GAME)
+
+// Layer tap
+#define LOWER_ESC   LT(_LOWER, KC_ESC)
+#define RAISE_ESC   LT(_RAISE, KC_ESC)
+#define ADJUST_ESC  LT(_ADJUST, KC_ESC)
+
+// Aliases
+#define LWR_ESC     LOWER_ESC
+#define RSE_ESC     RAISE_ESC
+#define ADJ_ESC     ADJUST_ESC
+
+#define LWR_RET     LOWER_RET
+#define RSE_RET     RAISE_RET
+#define ADJ_RET     ADJUST_RET
+
+// clang-format on
