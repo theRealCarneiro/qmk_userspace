@@ -19,6 +19,11 @@
 #undef PRODUCT
 #define PRODUCT "Carneiro's Hacked 5075"
 
+#undef LOCKING_SUPPORT_ENABLE
+#undef LOCKING_RESYNC_ENABLE
+#define NO_ACTION_ONESHOT
+#define LAYER_STATE_8BIT
+
 // Add delay to key release so that games can register LT
 #define TAP_CODE_DELAY 20
 #define TAPPING_TERM 130

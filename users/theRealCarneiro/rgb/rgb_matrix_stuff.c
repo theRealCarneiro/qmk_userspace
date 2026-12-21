@@ -68,21 +68,19 @@ static void rgb_theme_apply(bool on_battery) {
     idle_time = timer_read32();
 }
 
+// The idle settings come from the EEPROM (user_config, see theRealCarneiro.c).
 void keyboard_post_init_rgb_matrix(void) {
-    user_config.rgb_matrix_idle           = true;
-    user_config.rgb_matrix_idle_animation = RGB_MATRIX_DEFAULT_IDLE_ANIMATION;
-
     theme_on_battery = rgb_on_battery();
     rgb_theme_apply(theme_on_battery);
 }
 
-// void shutdown_rgb_matrix(bool jump_to_bootloader) {
-//     if (jump_to_bootloader) {
-//         void rgb_matrix_update_pwm_buffers(void);
-//         rgb_matrix_set_color_all(0, 0, 0);
-//         rgb_matrix_update_pwm_buffers();
-//     }
-// }
+void shutdown_rgb_matrix(bool jump_to_bootloader) {
+    if (jump_to_bootloader) {
+        void rgb_matrix_update_pwm_buffers(void);
+        rgb_matrix_set_color_all(0, 0, 0);
+        rgb_matrix_update_pwm_buffers();
+    }
+}
 
 void housekeeping_task_rgb_matrix(void) {
     static uint32_t last_time   = 0;
@@ -155,10 +153,8 @@ bool process_record_rgb_matrix(uint16_t keycode, keyrecord_t *record) {
             break;
         case RGB_LAYER_INDICATOR_PREV: // RGB_LIP
             if (record->event.pressed) {
-                user_config.layer_indicator_mode -= 1;
-                if (user_config.layer_indicator_mode < 0) {
-                    user_config.layer_indicator_mode = 4;
-                }
+                // Unsigned bitfield: "< 0" never matched and 0 wrapped to 7.
+                user_config.layer_indicator_mode = user_config.layer_indicator_mode ? user_config.layer_indicator_mode - 1 : 4;
             }
             break;
 
@@ -173,10 +169,7 @@ bool process_record_rgb_matrix(uint16_t keycode, keyrecord_t *record) {
 
         case RGB_CAPS_INDICATOR_PREV: // RGB_CIP
             if (record->event.pressed) {
-                user_config.caps_indicator_mode -= 1;
-                if (user_config.caps_indicator_mode < 0) {
-                    user_config.caps_indicator_mode = 3;
-                }
+                user_config.caps_indicator_mode = user_config.caps_indicator_mode ? user_config.caps_indicator_mode - 1 : 3;
             }
             break;
 
@@ -184,7 +177,7 @@ bool process_record_rgb_matrix(uint16_t keycode, keyrecord_t *record) {
             return true;
     }
 
-    // eeconfig_update_user(user_config.raw);
+    eeconfig_update_user(user_config.raw);
     return true;
 }
 

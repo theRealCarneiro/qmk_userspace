@@ -18,7 +18,7 @@
 #include "theRealCarneiro.h"
 #include <stdint.h>
 #include "color.h"
-// #include "eeconfig.h"
+#include "eeconfig.h"
 #include "keyboard.h"
 #include "rgb_matrix.h"
 
@@ -29,15 +29,23 @@ uint32_t      idle_time;
 
 /*}*/
 
-// void eeconfig_init_user(void) { // EEPROM is getting reset!
-//     user_config.raw                         = 0;
-//     user_config.rgb_matrix_custom_indicator = true;
-//     user_config.layer_indicator_mode        = 1;
-//     user_config.caps_indicator_mode         = 1;
-//     user_config.rgb_matrix_idle             = false;
-//     user_config.rgb_matrix_idle_animation   = RGB_MATRIX_DEFAULT_IDLE_ANIMATION;
-//     eeconfig_update_user(user_config.raw);
-// }
+// Called by QMK when the EEPROM is reset (and below when the user word was
+// never written). The EEPROM used to be wiped on every boot by Akko's fork,
+// which is why this was commented out; the port fixed that.
+void eeconfig_init_user(void) {
+    user_config.raw                         = 0;
+    user_config.rgb_matrix_custom_indicator = true;
+    user_config.layer_indicator_mode        = 1;
+    user_config.caps_indicator_mode         = 1;
+    user_config.rgb_matrix_idle             = true;
+#ifdef RGB_MATRIX_ENABLE
+#    ifndef RGB_MATRIX_DEFAULT_IDLE_ANIMATION
+#        define RGB_MATRIX_DEFAULT_IDLE_ANIMATION RGB_MATRIX_PIXEL_FRACTAL
+#    endif
+    user_config.rgb_matrix_idle_animation = RGB_MATRIX_DEFAULT_IDLE_ANIMATION;
+#endif
+    eeconfig_update_user(user_config.raw);
+}
 
 __attribute__((weak)) void keyboard_post_init_keymap(void) {}
 __attribute__((weak)) void keyboard_post_init_rgb_matrix(void) {}
@@ -45,7 +53,12 @@ __attribute__((weak)) void keyboard_post_init_rgb_matrix(void) {}
 void keyboard_post_init_user(void) {
     keyboard_post_init_keymap();
 
-    // user_config.raw = eeconfig_read_user();
+    user_config.raw = eeconfig_read_user();
+    // Never saved (0) or left over from other firmware (out-of-range modes):
+    // start from the defaults.
+    if (user_config.raw == 0 || user_config.layer_indicator_mode > 4 || user_config.caps_indicator_mode > 3) {
+        eeconfig_init_user();
+    }
 
 #ifdef CUSTOM_RGB_MATRIX
     keyboard_post_init_rgb_matrix();

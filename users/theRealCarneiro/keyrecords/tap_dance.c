@@ -18,20 +18,20 @@
 #include "action.h"
 #include "custom_keycodes.h"
 
-tap_dance_action_t tap_dance_actions[] = {
-    [TD_QUANTUM] = ACTION_TAP_DANCE_FN(dance_clear_reset),
-    [TD_POWER] = ACTION_TAP_DANCE_FN(dance_power),
-};
+// tap_dance_actions[] is defined in each keymap.c: QMK's keymap introspection
+// needs it in the keymap's translation unit, and a second definition here
+// clashed with it.
 
 void dance_power(tap_dance_state_t *state, void *user_data) {
     switch (state->count) {
 
+        // tap_code: register_code alone left the key held down.
         case 2: // Suspend
-            register_code(KC_SLEP);
+            tap_code(KC_SLEP);
             break;
 
         case 3: // Power off
-            register_code(KC_PWR);
+            tap_code(KC_PWR);
             break;
 
     }
