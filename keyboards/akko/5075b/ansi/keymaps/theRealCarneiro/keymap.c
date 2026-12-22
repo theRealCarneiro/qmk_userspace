@@ -148,22 +148,18 @@ bool rgb_on_battery(void) {
 #    include "wireless.h"
 
 // Small LEDs above the arrows (active low; the board turns them off before
-// sleeping): left = Caps Lock or Caps Word, right = blinks while 2.4G/BT has
-// no link.
-#    define LINK_BLINK_MS 500
+// sleeping): left = Caps Lock or Caps Word, right = off. The link status is
+// on the middle LED (board: blinks in the mode colour until connected).
 
-// The right LED is the link status here, so the board must not light it for
-// GUI lock. The left one is shared: the board follows Caps Lock on its own
-// and housekeeping_task_keymap() below adds Caps Word.
+// Keep the right LED off instead of showing GUI lock. The left one is
+// shared: the board follows Caps Lock on its own and
+// housekeeping_task_keymap() below adds Caps Word.
 bool hs_win_lock_led_user(void) {
     return false;
 }
 
 void housekeeping_task_keymap(void) {
     gpio_write_pin(HS_CAPS_PIN, !(is_caps_word_on() || host_keyboard_led_state().caps_lock));
-
-    bool searching = wireless_get_current_devs() != DEVS_USB && *md_getp_state() != MD_STATE_CONNECTED;
-    bool blink_on  = (timer_read32() / LINK_BLINK_MS) & 1;
-    gpio_write_pin(HS_WIN_LOCK_PIN, !(searching && blink_on));
+    gpio_write_pin_high(HS_WIN_LOCK_PIN); // off
 }
 #endif

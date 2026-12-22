@@ -33,6 +33,36 @@
 // the loop never sleeps anyway, it just busy-waits less.
 #define MATRIX_IO_DELAY 5
 
+// Battery colours, for the middle LED (on battery) and the HS_BATQ bar:
+// yellow below 20 %, red below 15 %, blinking red below 10 %.
+#undef HS_BAT_LED_YELLOW_BELOW
+#define HS_BAT_LED_YELLOW_BELOW 20
+#undef HS_BAT_LED_RED_BELOW
+#define HS_BAT_LED_RED_BELOW 15
+#undef HS_BAT_LED_BLINK_BELOW
+#define HS_BAT_LED_BLINK_BELOW 10
+
+// Mode colours (middle LED and device keys): 2.4G in the userspace orange,
+// BT white; USB keeps the board's green.
+// 255, 39, 2 = hsv_to_rgb(RGB_MATRIX_DEFAULT_HUE 6, RGB_MATRIX_DEFAULT_SAT 252, 255).
+#define CARNEIRO_ORANGE 255, 39, 2
+#undef HS_LBACK_COLOR_2G4
+#define HS_LBACK_COLOR_2G4 CARNEIRO_ORANGE
+#undef HS_PAIR_COLOR_2G4
+#define HS_PAIR_COLOR_2G4 CARNEIRO_ORANGE
+#undef HS_LBACK_COLOR_BT1
+#define HS_LBACK_COLOR_BT1 RGB_WHITE
+#undef HS_LBACK_COLOR_BT2
+#define HS_LBACK_COLOR_BT2 RGB_WHITE
+#undef HS_LBACK_COLOR_BT3
+#define HS_LBACK_COLOR_BT3 RGB_WHITE
+#undef HS_PAIR_COLOR_BT1
+#define HS_PAIR_COLOR_BT1 RGB_WHITE
+#undef HS_PAIR_COLOR_BT2
+#define HS_PAIR_COLOR_BT2 RGB_WHITE
+#undef HS_PAIR_COLOR_BT3
+#define HS_PAIR_COLOR_BT3 RGB_WHITE
+
 #define TAPPING_TERM 130
 #define BOTH_SHIFTS_TURNS_ON_CAPS_WORD
 
