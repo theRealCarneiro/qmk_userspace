@@ -95,5 +95,8 @@ bool shutdown_user(bool jump_to_bootloader) {
 
 layer_state_t layer_state_set_user(layer_state_t state) {
     state = update_tri_layer_state(state, _RAISE, _LOWER, _ADJUST);
+#ifdef USER_KEYRECORDS_ENABLE
+    vim_layer_state(state);
+#endif
     return state;
 }

@@ -18,6 +18,7 @@
 #include QMK_KEYBOARD_H
 
 #include "keyrecords/custom_keycodes.h"
+#include "keyrecords/vim.h"
 #include "layout_wrappers.h"
 
 #ifdef RGB_MATRIX_ENABLE

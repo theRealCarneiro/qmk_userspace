@@ -42,6 +42,19 @@ enum userspace_custom_keycodes {
     RGB_CAPS_INDICATOR_NEXT,
     RGB_CAPS_INDICATOR_PREV,
 
+    // Vim-like editing on the RAISE layer (keyrecords/vim.c)
+    VIM_DELETE,     // d: operator, Ctrl: PgDn
+    VIM_CHANGE,     // c: operator
+    VIM_YANK,       // y: operator
+    VIM_UNDO,       // u: undo, Ctrl: PgUp
+    VIM_REDO,       // r
+    VIM_PASTE,      // p
+    VIM_OPEN,       // o / Shift: O
+    VIM_X,          // x / Shift: X
+    VIM_GOTO,       // g / Shift: G
+    VIM_VISUAL,     // v (word) / Shift: V (line)
+    VIM_NEXT,       // n / Shift: N
+
 
     //  Aliases
     SELWORD = SELECT_WORD,
