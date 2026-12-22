@@ -21,6 +21,18 @@
 
 // Add delay to key release so that games can register LT
 #define TAP_CODE_DELAY 20
+
+// The knob must not wait between steps: the firmware does not read the knob
+// while it waits, and on this board that dropped most steps of fast turns
+// (measured: 5 ms still lost about half). The host-side volume script
+// serialises the steps instead.
+#define ENCODER_MAP_KEY_DELAY 0
+
+// Shorter wait per matrix column (QMK default 30 us x 15 columns): the main
+// loop runs about twice as often, so keys are scanned faster. Same power use:
+// the loop never sleeps anyway, it just busy-waits less.
+#define MATRIX_IO_DELAY 5
+
 #define TAPPING_TERM 130
 #define BOTH_SHIFTS_TURNS_ON_CAPS_WORD
 
