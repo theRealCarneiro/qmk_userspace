@@ -143,3 +143,19 @@ bool rgb_on_battery(void) {
     return !gpio_read_pin(HS_BAT_CABLE_PIN);
 }
 #endif
+
+#ifdef WIRELESS_ENABLE
+#    include "wireless.h"
+
+// Small LEDs above the arrows (active low; the board turns them off before
+// sleeping): left = Caps Word, right = blinks while 2.4G/BT has no link.
+#    define LINK_BLINK_MS 500
+
+void housekeeping_task_keymap(void) {
+    gpio_write_pin(HS_CAPS_PIN, !is_caps_word_on());
+
+    bool searching = wireless_get_current_devs() != DEVS_USB && *md_getp_state() != MD_STATE_CONNECTED;
+    bool blink_on  = (timer_read32() / LINK_BLINK_MS) & 1;
+    gpio_write_pin(HS_WIN_LOCK_PIN, !(searching && blink_on));
+}
+#endif
